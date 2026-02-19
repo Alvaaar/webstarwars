@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <title>Missió Galàctica</title>
+    <link rel="stylesheet" href="../css/estils.css">
+
+    <style>
+        /* ================= SABLE LÁSER ================= */
+        #sable-container {
+            margin: 40px auto;
+            text-align: center;
+        }
+
+        /* Empuñadura */
+        #empuñadura {
+            width: 40px;
+            height: 50px;
+            background: #555;
+            border-radius: 5px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Hoja del sable */
+        #sable {
+            width: 10px;
+            height: 0px;
+            margin: 0 auto;
+            background: transparent;
+            transition: all 0.3s;
+            position: relative;
+            z-index: 1;
+            cursor: pointer;
+            border-radius: 5px;
+            box-shadow: 0 0 0px transparent, 0 0 0px transparent, 0 0 0px transparent;
+        }
+
+        /* Glow pulsante */
+        #sable.encendido {
+            animation: glowPulse 1s infinite alternate;
+        }
+
+        @keyframes glowPulse {
+            0%   { box-shadow: 0 0 30px var(--color), 0 0 60px var(--color), 0 0 90px var(--color); }
+            100% { box-shadow: 0 0 50px var(--color), 0 0 100px var(--color), 0 0 150px var(--color); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="stars"></div>
+
+<h1>Tria el teu Destí</h1>
+
+<ul>
+    <li><a href="../index.html">Inici</a></li>
+    <li><a href="enllacos.html">Personatges</a></li>
+    <li><a href="taules.html">Taula Jedi</a></li>
+    <li><a href="javascript.html">Missió</a></li>
+</ul>
+
+<!-- Sección interactiva -->
+<div id="sable-container">
+    <!-- Botones -->
+    <button id="ladoLuz">⚔️ Lado Luminoso</button>
+    <button id="ladoOscuro">🔥 Lado Oscuro</button>
+
+    <h2 id="mensaje" style="margin-top:30px;">Encara no has triat cap costat...</h2>
+
+    <!-- Sable láser completo -->
+
+    <div id="sable"></div>
+    <div id="empuñadura"></div>    
+</div>
+
+<!-- JavaScript -->
+<script type="text/javascript">
+    const sable = document.getElementById('sable');
+    const mensaje = document.getElementById('mensaje');
+
+    // URLs de audios online
+    const sonidoEncender = "https://actions.google.com/sounds/v1/foley/light_saber_turn_on.ogg";
+    const sonidoApagar = "https://actions.google.com/sounds/v1/foley/light_saber_turn_off.ogg";
+    const sonidoSwing  = "https://actions.google.com/sounds/v1/foley/light_saber_swing.ogg";
+
+    function reproducir(url) {
+        const audio = new Audio(url);
+        audio.play();
+    }
+
+    function encenderSable(lado) {
+        let color = (lado === "luz") ? "blue" : "red";
+        sable.style.height = "200px";
+        sable.style.background = color;
+        sable.style.setProperty('--color', color);
+        sable.classList.add('encendido');
+        reproducir(sonidoEncender);
+
+        // Cambiar mensaje y fondo
+        if (lado === "luz") {
+            mensaje.innerHTML = "Has escollit el COSTAT LLUMINÓS.";
+            mensaje.style.color = "#00bfff";
+            document.body.style.background = "radial-gradient(circle, #001f3f, black)";
+        } else {
+            mensaje.innerHTML = "Has escollit el COSTAT FOSC.";
+            mensaje.style.color = "#ff0000";
+            document.body.style.background = "radial-gradient(circle, #330000, black)";
+        }
+    }
+
+    function apagarSable() {
+        sable.style.height = "0px";
+        sable.style.background = "transparent";
+        sable.classList.remove('encendido');
+        reproducir(sonidoApagar);
+    }
+
+    // Eventos botones
+    document.getElementById('ladoLuz').addEventListener('click', () => encenderSable("luz"));
+    document.getElementById('ladoOscuro').addEventListener('click', () => encenderSable("oscuro"));
+
+    // Clic sobre el sable para efecto swing
+    sable.addEventListener('click', () => reproducir(sonidoSwing));
+</script>
+
+</body>
+</html>

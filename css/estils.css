@@ -1,0 +1,135 @@
+/* ======================= RESET GLOBAL ======================= */
+body {
+    margin: 0;
+    padding: 0;
+    background: black;
+    color: #ffe81f;
+    font-family: "Franklin Gothic Medium", "Arial Narrow", Arial, sans-serif;
+    overflow: hidden;
+}
+
+/* ======================= FONDO DE ESTRELLAS ======================= */
+.stars {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: url("https://www.transparenttextures.com/patterns/stardust.png");
+    background-size: cover;
+    z-index: -2;
+}
+
+/* ======================= CRAWL STAR WARS ======================= */
+.crawl-container {
+    position: relative;
+    width: 100%;
+    height: 100vh;       /* ocupa toda la pantalla */
+    perspective: 400px;   /* perspectiva 3D */
+    overflow: hidden;
+}
+
+.crawl {
+    position: absolute;
+    bottom: -100vh;       /* empieza totalmente debajo de la pantalla */
+    width: 90%;
+    left: 5%;
+    transform-origin: 50% 100%;
+    animation: crawl 10s linear forwards; /* duración cinematográfica */
+    font-size: 3vw;       /* tamaño responsive */
+    text-align: justify;
+    line-height: 1.8;
+    color: #ffe81f;
+    text-shadow: 0 0 10px #ffe81f;
+}
+
+/* Animación tipo Star Wars */
+@keyframes crawl {
+    0% {
+        bottom: -100vh;    /* completamente fuera de la pantalla */
+        transform: rotateX(25deg) translateZ(0);
+    }
+    100% {
+        bottom: 350vh;     /* desaparece hacia el horizonte */
+        transform: rotateX(25deg) translateZ(-1500px);
+    }
+}
+
+/* Títulos del crawl */
+.crawl p:first-of-type {
+    font-size: 5vw;
+    text-align: center;
+    margin-bottom: 1em;
+    font-weight: bold;
+}
+
+.crawl h2 {
+    font-size: 4vw;
+    text-align: center;
+    margin-bottom: 2em;
+    font-weight: bold;
+}
+
+/* ======================= TITULOS GENERALES ======================= */
+h1 {
+    text-align: center;
+    font-size: 4vw;
+    text-shadow: 0 0 20px #ffe81f;
+    margin-top: 20px;
+}
+
+/* ======================= MENÚ NAVEGACIÓN ======================= */
+ul {
+    text-align: center;
+    list-style: none;
+    padding: 0;
+}
+
+ul li {
+    display: inline-block;
+    margin: 0 15px;
+}
+
+a {
+    color: #ffe81f;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+a:hover {
+    text-shadow: 0 0 15px #ffe81f;
+}
+
+/* ======================= BOTONES ======================= */
+button {
+    padding: 12px 20px;
+    margin: 10px;
+    font-size: 16px;
+    border: 2px solid #ffe81f;
+    background: transparent;
+    color: #ffe81f;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #ffe81f;
+    color: black;
+    box-shadow: 0 0 20px #ffe81f;
+}
+
+.boton.luz {
+    background: #00bfff;
+    color: white;
+    border: none;
+}
+
+.boton.oscuro {
+    background: #b30000;
+    color: white;
+    border: none;
+}
+
+.boton.luz:hover, .boton.oscuro:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 25px white;
+}
